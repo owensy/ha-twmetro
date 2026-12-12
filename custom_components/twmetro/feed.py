@@ -22,6 +22,7 @@ TURNAROUND_MINUTES = 6.0
 HORIZON_MINUTES = 90
 
 ALL_STATIONS: list[str] = sorted({s for seq in LINES.values() for s in seq})
+LINE_ENDS: set[str] = {end for seq in LINES.values() for end in (seq[0], seq[-1])}
 _STATIONS_LONGEST_FIRST = sorted(ALL_STATIONS, key=len, reverse=True)
 
 _PLACEMARK = re.compile(r'<Placemark id="([^"]*)">(.*?)</Placemark>', re.S)
@@ -252,8 +253,12 @@ def predict(
     """Predict arrivals at `station`, soonest first."""
     best: dict[tuple[str, int], Arrival] = {}
     for train in trains:
-        if train.destination == train.station and train.state != "Departed":
-            continue  # terminating here, not going anywhere
+        if (
+            train.destination == train.station
+            and train.state != "Departed"
+            and train.station not in LINE_ENDS
+        ):
+            continue  # a short working that ends here
         for line, i, forward in _positions(train):
             for arrival in _walk(train, line, i, forward, station, now, hops):
                 key = (arrival.train, arrival.platform)
@@ -300,8 +305,13 @@ def _walk(
         t = max(t, now)
 
     dest = train.destination if train.destination in seq else None
-    stop_at = _ahead((line, k, forward), dest) if dest else None
     heading = train.destination
+    if dest is not None and dest == seq[k] and k in (0, len(seq) - 1):
+        # Waiting at the end of the line, still showing the trip it just
+        # finished. It's about to head back the other way.
+        dest = None
+        heading = seq[-1] if forward else seq[0]
+    stop_at = _ahead((line, k, forward), dest) if dest else None
     out: list[Arrival] = []
     stops = 0
     turned = False

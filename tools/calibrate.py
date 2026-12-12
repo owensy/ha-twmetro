@@ -48,7 +48,7 @@ for seq in LINES.values():
             continue
         fit = a + b * km(x, y)
         seen = obs.get(frozenset((x, y)))
-        val = (sum(seen) + fit) / (len(seen) + 1) if seen else fit
+        val = (sum(seen) + 2 * fit) / (len(seen) + 2) if seen else fit  # one odd sighting (a held train) shouldn't dominate
         out[(x, y)] = round(max(1.0, val), 1)
 print("HOP_MINUTES: dict[tuple[str, str], float] = {")
 for (x, y), v in out.items():

@@ -91,3 +91,9 @@ def test_alerts():
     text = kml('<Placemark id="a1"><name>Lift out of order</name><ExtendedData><Data name="details"><value><![CDATA['
                "<p>The lift at Hebburn is &amp; will be out of order.</p>]]></value></Data></ExtendedData></Placemark>")
     assert parse_alerts(text) == ["Lift out of order - The lift at Hebburn is & will be out of order."]
+
+
+def test_train_waiting_at_end_of_line_with_old_destination():
+    trains = parse_trains(kml(placemark("126", "Ready to start South Shields platform 2 at 15:59", "South Shields", "Arrived", "South Shields")))
+    arrivals = predict(trains, "Hebburn", NOW, HopLearner())
+    assert [(a.platform, a.destination) for a in arrivals] == [(2, "St James")]

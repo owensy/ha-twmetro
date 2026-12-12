@@ -3,7 +3,7 @@
 from datetime import timedelta
 
 DOMAIN = "twmetro"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 CONF_STATION = "station"
 CONF_MAX_TRAINS = "max_trains"
