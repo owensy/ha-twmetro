@@ -1,0 +1,25 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choose your Metro station",
+        "description": "Live arrivals come from the Nexus live map. You can add more than one station.",
+        "data": { "station": "Station" }
+      }
+    },
+    "abort": { "already_configured": "That station is already set up." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": { "max_trains": "Trains to list per platform" }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "platform": { "name": "Platform {platform}" },
+      "alerts": { "name": "Service alerts", "unit_of_measurement": "alerts" }
+    }
+  }
+}

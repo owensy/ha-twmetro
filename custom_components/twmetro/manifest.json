@@ -1,0 +1,12 @@
+{
+  "domain": "twmetro",
+  "name": "Tyne and Wear Metro",
+  "codeowners": ["@owensy"],
+  "config_flow": true,
+  "documentation": "https://github.com/owensy/ha-twmetro",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/owensy/ha-twmetro/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
